@@ -1,0 +1,490 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>मानव कल्याण परिषद | MKP Official</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .hindi-text { font-family: 'Tiro Devanagari Hindi', serif; }
+        .royal-heading { font-family: 'Playfair Display', serif; }
+        html { scroll-behavior: smooth; }
+
+        /* Counter Animation Class */
+        .counter-box {
+            transition: transform 0.3s ease;
+        }
+        .counter-box:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Review Card Design */
+        .review-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 5px solid #ea580c;
+            transition: transform 0.3s ease;
+        }
+        .review-card:hover {
+            transform: scale(1.02);
+        }
+
+        /* Signature Box Design */
+        .signature-box {
+            border: 2px dotted #000; 
+            background-color: #fff; 
+            padding: 8px 15px;
+            display: inline-block; 
+            position: relative; 
+            min-width: 260px;
+            text-align: left; 
+            font-family: Arial, sans-serif; 
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .green-check { 
+            position: absolute; top: 50%; right: 15px; transform: translateY(-50%);
+            font-size: 35px; color: #009900; 
+            text-shadow: 2px 2px 0px rgba(255,255,255,0.8);
+        }
+
+        /* --- CERTIFICATE BORDER --- */
+        .cert-frame {
+            border: 5px solid #ea580c; 
+            outline: 3px double #ea580c; 
+            outline-offset: -12px;
+            background-color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* --- REPEATED WATERMARK PATTERN --- */
+        .watermark-pattern {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; opacity: 0.06; pointer-events: none;
+            /* Watermark updated for Manav Kalyan Parishad */
+            background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ctext x='50%25' y='50%25' font-family='Arial' font-size='14' font-weight='bold' fill='%23000000' transform='rotate(-45 150 150)' text-anchor='middle'%3EManav Kalyan Parishad Charity%3C/text%3E%3C/svg%3E");
+            background-repeat: repeat;
+        }
+
+        /* Print Settings */
+        #printable-certificate { display: none; }
+        @media print {
+            @page { size: A4 portrait; margin: 0; }
+            body * { visibility: hidden; }
+            #printable-certificate, #printable-certificate * { visibility: visible; }
+            #printable-certificate {
+                display: block !important; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                background: white; z-index: 9999; padding: 0; margin: 0; 
+                border: 5px solid #ea580c !important;
+                outline: 3px double #ea580c !important;
+                outline-offset: -12px !important;
+                -webkit-print-color-adjust: exact; print-color-adjust: exact;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+
+    <nav class="bg-orange-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="location.reload()">
+                <img src="1000057024.jpg" onerror="this.src='https://cdn-icons-png.flaticon.com/512/10003/10003923.png'" class="h-10 w-10 bg-white rounded-full p-1 shadow">
+                <h1 class="text-xl md:text-2xl font-bold hindi-text">मानव कल्याण परिषद</h1>
+            </div>
+            <div class="hidden md:flex space-x-6 items-center font-medium">
+                <a href="#home" class="hover:text-yellow-300">होम</a>
+                <a href="#about" class="hover:text-yellow-300">परिचय</a>
+                <a href="#initiatives" class="hover:text-yellow-300">पहल</a>
+                <a href="#register" class="hover:text-yellow-300">रजिस्ट्रेशन</a>
+                <a href="#download" class="bg-white text-orange-700 px-5 py-2 rounded-full font-bold shadow hover:bg-gray-100 transition">सर्टिफिकेट</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="relative bg-gray-900 text-white py-20 px-4 text-center">
+        <div class="absolute inset-0 bg-black opacity-60"></div>
+        <div class="absolute inset-0 z-0 bg-[url('https://images.unsplash.com/photo-1593113598332-cd288d649433?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')] bg-cover bg-center"></div>
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-bold mb-4 royal-heading">मानव कल्याण परिषद</h2>
+            <p class="text-lg md:text-xl text-gray-200 mb-8 hindi-text">
+                बेसहारों का सहारा, गौ रक्षा और मानव सेवा के लिए समर्पित।
+            </p>
+            <a href="#register" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition">रजिस्ट्रेशन करें</a>
+        </div>
+    </header>
+
+    <section class="bg-orange-50 py-10 border-b border-orange-200">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:gap-12 gap-4 max-w-4xl mx-auto">
+                <div class="counter-box bg-white p-6 rounded-2xl shadow-xl text-center border-b-4 border-blue-600">
+                    <div class="text-blue-600 text-4xl mb-2"><i class="fas fa-users"></i></div>
+                    <h3 class="text-3xl md:text-5xl font-bold text-gray-800 royal-heading" id="liveRegCount">1,850</h3>
+                    <p class="text-gray-600 font-medium mt-2 hindi-text text-sm md:text-base">कुल रजिस्ट्रेशन (Total Members)</p>
+                </div>
+                <div class="counter-box bg-white p-6 rounded-2xl shadow-xl text-center border-b-4 border-green-600">
+                    <div class="text-green-600 text-4xl mb-2"><i class="fas fa-certificate"></i></div>
+                    <h3 class="text-3xl md:text-5xl font-bold text-gray-800 royal-heading" id="liveCertCount">1,240</h3>
+                    <p class="text-gray-600 font-medium mt-2 hindi-text text-sm md:text-base">सर्टिफिकेट डाउनलोड (Issued)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="documentation" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 hindi-text mt-2">हमारी कानूनी स्थिति (Legal Status)</h2>
+                <div class="w-32 h-1 bg-orange-500 mx-auto mt-3 rounded"></div>
+            </div>
+            <div class="bg-white p-8 rounded-xl shadow-2xl border-l-8 border-blue-600 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-left space-y-3">
+                    <p class="text-lg font-bold text-gray-800"><i class="fas fa-file-alt text-blue-600 mr-2"></i> संस्था का पंजीकरण</p>
+                    <p class="text-gray-600 hindi-text">हमारा संगठन पूरी तरह से पंजीकृत और कानूनी है। आप नीचे दिए गए विवरण की जांच कर सकते हैं।</p>
+                    <p class="font-mono text-xl text-orange-700 font-bold bg-orange-50 p-2 rounded inline-block">
+                        Regn. No: XXXX/2026/Ballia
+                    </p>
+                </div>
+                <a href="#" class="bg-blue-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-700 transition shadow-lg flex items-center shrink-0">
+                    <i class="fas fa-scroll mr-2"></i> प्रमाण पत्र देखें
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="initiatives" class="py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 hindi-text mt-2">हमारी प्रमुख पहलें (Major Initiatives)</h2>
+                <div class="w-32 h-1 bg-orange-500 mx-auto mt-3 rounded"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-xl shadow-lg overflow-hidden transition duration-300 hover:shadow-2xl hover:-translate-y-1 border-t-4 border-yellow-700">
+                    <img src="https://images.unsplash.com/photo-1518717758537-889a72173516?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Gau Raksha" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h4 class="font-bold text-xl text-yellow-700 mb-2 hindi-text"><i class="fas fa-cow mr-2"></i> गौ माता की सेवा</h4>
+                        <p class="text-gray-600 text-sm">घायल और बेसहारा गायों के लिए मेडिकल सहायता, चारा और गौशाला का प्रबंधन हमारा प्राथमिक कार्य है।</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl shadow-lg overflow-hidden transition duration-300 hover:shadow-2xl hover:-translate-y-1 border-t-4 border-pink-500">
+                    <img src="https://images.unsplash.com/photo-1549488344-ec2905391d4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Kanya Vivah" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h4 class="font-bold text-xl text-pink-500 mb-2 hindi-text"><i class="fas fa-rings-wedding mr-2"></i> गरीब कन्या विवाह</h4>
+                        <p class="text-gray-600 text-sm">आर्थिक रूप से कमजोर परिवारों की बेटियों की शादी में सहयोग प्रदान करना।</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl shadow-lg overflow-hidden transition duration-300 hover:shadow-2xl hover:-translate-y-1 border-t-4 border-red-500">
+                    <img src="https://images.unsplash.com/photo-1538108149393-78f09d224288?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Medical Aid" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h4 class="font-bold text-xl text-red-500 mb-2 hindi-text"><i class="fas fa-heartbeat mr-2"></i> निःशुल्क चिकित्सा</h4>
+                        <p class="text-gray-600 text-sm">जरूरतमंदों को मुफ्त चिकित्सा शिविर और आवश्यक दवाईयों की उपलब्धता सुनिश्चित करना।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="text-orange-600 font-bold text-sm tracking-widest uppercase">About Us</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 hindi-text mt-2">मानव कल्याण परिषद ही क्यों?</h2>
+                <div class="w-24 h-1 bg-orange-500 mx-auto mt-3 rounded"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+                <div class="space-y-6">
+                    <p class="text-gray-700 leading-relaxed text-lg hindi-text">
+                        मानव कल्याण परिषद एक <strong class="text-orange-700">स्वैच्छिक, गैर-राजनीतिक और गैर-लाभकारी</strong> सामाजिक संगठन है।
+                    </p>
+                    <p class="text-gray-700 leading-relaxed text-lg hindi-text border-l-4 border-red-500 pl-3">
+                        हमारा मुख्य कार्य **गौ रक्षा** है, जिसमें घायल गायों के लिए तत्काल सहायता, मेडिकल दवाईयां, चारा और राज्य सरकार से उनके लिए स्थायी **गौशालाओं का प्रबंधन** कराना शामिल है। इसके अलावा, हम गरीब कन्याओं का विवाह, मुफ्त चिकित्सा और शिक्षा के क्षेत्र में भी कार्य करते हैं।
+                    </p>
+                    <div class="bg-orange-50 p-6 rounded-xl border-l-4 border-orange-600 shadow-sm">
+                        <h4 class="font-bold text-gray-900 mb-3 text-xl hindi-text">मुख्य नेतृत्व (Leadership)</h4>
+                        <ul class="space-y-2 text-gray-700">
+                            <li><i class="fas fa-user-tie text-orange-600 mr-2"></i> <strong>पुष्कर राय मोनू</strong> (अध्यक्ष)</li>
+                            <li><i class="fas fa-chalkboard-teacher text-orange-600 mr-2"></i> <strong>पिंकी भईया</strong> (संरक्षक)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <div class="bg-gray-50 p-6 rounded-xl shadow border-t-4 border-yellow-700 text-center col-span-2 sm:col-span-1"><i class="fas fa-cow text-4xl text-yellow-700 mb-3"></i><h3 class="font-bold">गौ रक्षा</h3></div>
+                    <div class="bg-gray-50 p-6 rounded-xl shadow border-t-4 border-pink-500 text-center"><i class="fas fa-rings-wedding text-4xl text-pink-500 mb-3"></i><h3 class="font-bold">कन्या विवाह</h3></div>
+                    <div class="bg-gray-50 p-6 rounded-xl shadow border-t-4 border-red-500 text-center"><i class="fas fa-heartbeat text-4xl text-red-500 mb-3"></i><h3 class="font-bold">चिकित्सा सेवा</h3></div>
+                    <div class="bg-gray-50 p-6 rounded-xl shadow border-t-4 border-green-500 text-center"><i class="fas fa-hands-holding-child text-4xl text-green-500 mb-3"></i><h3 class="font-bold">अनाथ सेवा</h3></div>
+                    <div class="bg-gray-50 p-6 rounded-xl shadow border-t-4 border-blue-500 text-center col-span-2 sm:col-span-1"><i class="fas fa-book-reader text-4xl text-blue-500 mb-3"></i><h3 class="font-bold">शिक्षा सहयोग</h3></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="donate" class="py-16 bg-orange-600 text-white shadow-inner">
+        <div class="container mx-auto px-4 text-center max-w-4xl">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 royal-heading">मानव सेवा में सहयोग करें</h2>
+            <p class="text-lg mb-8 hindi-text">
+                आपका छोटा सा योगदान गौ माता और जरूरतमंदों के जीवन में बड़ा बदलाव ला सकता है।
+            </p>
+            <div class="bg-white text-gray-800 p-6 rounded-xl shadow-2xl inline-block">
+                <h3 class="font-bold text-xl mb-2">सदस्यता शुल्क / दान (Donation)</h3>
+                <p class="text-2xl font-bold text-orange-700 royal-heading">₹ 2,100/-</p>
+                <p class="text-sm mt-1 text-gray-600">इस राशि से आप हमारी आजीवन सदस्यता प्राप्त कर सकते हैं।</p>
+            </div>
+            
+            <a href="#register" class="mt-8 bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-blue-800 transition block w-fit mx-auto">
+                <i class="fas fa-hand-holding-heart mr-2"></i> अभी दान करें
+            </a>
+        </div>
+    </section>
+    
+    <section id="reviews" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 hindi-text">लोगों की राय (Reviews)</h2>
+                <div class="w-16 h-1 bg-orange-500 mx-auto mt-3 rounded"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="review-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center text-xl font-bold text-gray-600">R</div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800">Ramesh Kumar</h4>
+                            <div class="text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"मानव कल्याण परिषद ने मेरी बेटी की शादी में बहुत मदद की। यह संस्था वास्तव में गरीबों के लिए एक वरदान है। धन्यवाद!"</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center text-xl font-bold text-gray-600">S</div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800">Sunita Devi</h4>
+                            <div class="text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"बहुत ही नेक काम कर रहे हैं आप लोग। शिक्षा और चिकित्सा के क्षेत्र में आपका योगदान सराहनीय है। मैं गर्व से इसका सदस्य हूँ।"</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center text-xl font-bold text-gray-600">A</div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800">Ankit Singh</h4>
+                            <div class="text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"पारदर्शिता और सेवा भाव इस संस्था की पहचान है। वेबसाइट पर सर्टिफिकेट की सुविधा बहुत अच्छी है। जय हिन्द!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="news" class="py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 hindi-text mt-2">ताज़ा समाचार / आगामी घटनाएँ</h2>
+                <div class="w-40 h-1 bg-orange-500 mx-auto mt-3 rounded"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-blue-50 p-6 rounded-xl shadow-md border-t-4 border-blue-600">
+                    <h3 class="font-bold text-blue-800 text-lg mb-2"><i class="fas fa-calendar-alt mr-2"></i> गौशाला निरीक्षण कार्यक्रम</h3>
+                    <p class="text-sm text-gray-700 mb-3">दिनांक: **25 जनवरी 2026**</p>
+                    <p class="text-gray-600 text-sm">राज्य सरकार द्वारा स्थापित नई गौशालाओं में सुविधाओं और चारे के प्रबंधन का निरीक्षण किया जाएगा। सभी सदस्य आमंत्रित हैं।</p>
+                </div>
+                <div class="bg-red-50 p-6 rounded-xl shadow-md border-t-4 border-red-600">
+                    <h3 class="font-bold text-red-800 text-lg mb-2"><i class="fas fa-briefcase-medical mr-2"></i> निःशुल्क चिकित्सा शिविर</h3>
+                    <p class="text-sm text-gray-700 mb-3">दिनांक: **14 फरवरी 2026**</p>
+                    <p class="text-gray-600 text-sm">सिकंदरपुर में एक दिवसीय चिकित्सा शिविर आयोजित होगा, जिसमें निःशुल्क दवाइयाँ वितरित की जाएंगी।</p>
+                </div>
+                <div class="bg-green-50 p-6 rounded-xl shadow-md border-t-4 border-green-600">
+                    <h3 class="font-bold text-green-800 text-lg mb-2"><i class="fas fa-bullhorn mr-2"></i> नई सदस्यता अभियान</h3>
+                    <p class="text-sm text-gray-700 mb-3">दिनांक: **मार्च 2026**</p>
+                    <p class="text-gray-600 text-sm">जनपद भर में संगठन की सदस्यता बढ़ाने के लिए विशेष अभियान शुरू किया जाएगा।</p>
+                </div>
+            </div>
+            <div class="text-center mt-8">
+                <a href="#" class="text-orange-600 font-bold hover:underline">सभी इवेंट और न्यूज़ देखें <i class="fas fa-arrow-right ml-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="register" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="bg-white p-8 rounded-3xl shadow-2xl border-t-8 border-orange-600">
+                <h2 class="text-3xl font-bold text-center mb-8 text-gray-800 hindi-text border-b-2 border-orange-100 pb-4">
+                    <span class="text-orange-600">नया</span> सदस्यता पंजीकरण
+                </h2>
+                
+                <div class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">पूरा नाम <span class="text-red-500">*</span></label>
+                            <input type="text" id="regName" class="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-orange-500 outline-none transition bg-gray-50" placeholder="अपना नाम लिखें">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">पिता का नाम <span class="text-red-500">*</span></label>
+                            <input type="text" id="regFather" class="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-orange-500 outline-none transition bg-gray-50" placeholder="पिता जी का नाम">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">मोबाइल नंबर <span class="text-red-500">*</span></label>
+                            <input type="number" id="regMobile" class="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-orange-500 outline-none transition bg-gray-50" placeholder="10 अंकों का नंबर">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">ईमेल एड्रेस <span class="text-red-500">*</span></label>
+                            <input type="email" id="regEmail" class="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-orange-500 outline-none transition bg-gray-50" placeholder="example@gmail.com">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">गाँव / मोहल्ला <span class="text-red-500">*</span></label>
+                            <input type="text" id="regVillage" class="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-orange-500 outline-none transition bg-gray-50" placeholder="अपने गाँव का नाम">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">जनपद (District) <span class="text-red-500">*</span></label>
+                            <input type="text" id="regDistrict" class="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-orange-500 outline-none transition bg-gray-50" placeholder="जैसे: बलिया">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">पिनकोड <span class="text-red-500">*</span></label>
+                            <input type="number" id="regPincode" class="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-orange-500 outline-none transition bg-gray-50" placeholder="Postal Code">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">काम क्या करते हैं (व्यवसाय) <span class="text-red-500">*</span></label>
+                            <input type="text" id="regWork" class="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-orange-500 outline-none transition bg-gray-50" placeholder="जैसे: छात्र, किसान, समाज सेवा...">
+                        </div>
+                    </div>
+                    
+                    <button onclick="startRegistration()" class="w-full bg-gradient-to-r from-orange-600 to-red-600 text-white font-bold py-4 rounded-xl hover:from-orange-700 hover:to-red-700 transition shadow-lg text-lg transform hover:-translate-y-1">
+                        रजिस्टर करें (Register Now)
+                    </button>
+                </div>
+
+                <div id="idResultBox" class="hidden mt-8 bg-green-50 border-2 border-green-400 p-6 rounded-xl text-center shadow-lg relative">
+                    <h3 class="text-2xl font-bold text-green-800 mb-2"><i class="fas fa-check-circle"></i> रजिस्ट्रेशन सफल!</h3>
+                    <p class="text-gray-700 font-medium mb-4">यह रही आपकी मेम्बरशिप ID:</p>
+                    
+                    <div class="bg-white border-2 border-dashed border-gray-400 py-3 px-6 rounded-lg inline-block shadow-sm mb-4">
+                        <p class="text-3xl md:text-4xl font-mono font-bold text-orange-600 select-all" id="generatedID">---</p>
+                    </div>
+                    <p class="text-sm text-blue-600 font-bold animate-pulse">
+                        👇 नीचे "डाउनलोड" सेक्शन में आपकी ID अपने आप भर दी गयी है।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="download" class="py-12 bg-orange-50">
+        <div class="container mx-auto px-4 max-w-4xl text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4 hindi-text">सर्टिफिकेट डाउनलोड</h2>
+            
+            <div class="max-w-md mx-auto bg-white p-6 rounded-xl shadow-lg border border-gray-200 no-print">
+                <label class="block text-left text-sm font-bold text-gray-700 mb-2 ml-1">रजिस्ट्रेशन ID (Registration ID)</label>
+                <div class="flex gap-2">
+                    <input type="text" id="verifyIdInput" class="w-full border-2 border-gray-300 p-3 rounded-lg focus:border-orange-500 outline-none font-mono uppercase bg-gray-50" placeholder="ID यहाँ आएगी..." readonly>
+                    <button onclick="downloadCert()" class="bg-orange-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-orange-700 shadow">
+                        <i class="fas fa-search"></i> डाउनलोड
+                    </button>
+                </div>
+                <p id="errorMsg" class="text-red-500 text-xs font-bold mt-2 text-left hidden">ID गलत है या मैच नहीं कर रही!</p>
+            </div>
+
+            <div id="certificate-wrapper" class="hidden mt-12">
+                <div id="printable-certificate" class="mx-auto bg-white text-left relative shadow-2xl cert-frame" style="width: 210mm; min-height: 297mm; padding: 40px;">
+                    
+                    <div class="watermark-pattern"></div>
+                    
+                    <div class="absolute top-4 right-4 text-[10px] text-gray-500 font-mono z-20 bg-white/80 px-2 rounded border border-gray-100">
+                        (AI Certificate Issued by Pankaj Sahani)
+                    </div>
+
+                    <div class="relative z-10 text-center mt-6 mb-8">
+                        <img src="1000057024.jpg" class="h-28 w-28 mx-auto mb-3 object-contain drop-shadow-md">
+                        <h1 class="text-5xl font-bold text-orange-600 royal-heading uppercase tracking-wide leading-none">मानव कल्याण परिषद</h1>
+                        <p class="text-gray-600 font-bold uppercase text-sm tracking-widest mt-2">Regd. Social Service Organization • Ballia (U.P.)</p>
+                        <div class="w-2/3 h-1 bg-gradient-to-r from-transparent via-orange-500 to-transparent mt-4 mx-auto rounded"></div>
+                    </div>
+
+                    <div class="relative z-10 px-12 py-4 text-center">
+                        <h2 class="text-4xl font-bold underline decoration-orange-300 decoration-wavy underline-offset-8 mb-12 text-gray-800 hindi-text">सदस्यता प्रमाण पत्र</h2>
+                        
+                        <div class="text-xl leading-loose text-justify text-gray-700 hindi-text px-4">
+                            <p class="text-center mb-8 font-mono text-sm text-gray-600">Registration No: <span id="certRegId" class="text-black font-bold text-lg border-b border-dashed border-gray-400 px-2">---</span></p>
+                            
+                            यह अत्यंत हर्ष के साथ प्रमाणित किया जाता है कि
+                            <br>
+                            <span class="block text-center text-4xl font-bold text-gray-900 my-8 border-b-2 border-dashed border-gray-400 pb-2 royal-heading" id="certNameDisplay">
+                                नाम यहाँ आएगा
+                            </span>
+                            ने <strong>मानव कल्याण परिषद</strong> की आजीवन सदस्यता ग्रहण की है। हम आपके उज्ज्वल भविष्य की कामना करते हैं और समाज सेवा के प्रति आपके समर्पण की सराहना करते हैं।
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 mt-24 flex justify-between items-end px-12">
+                        <div class="text-center">
+                            <p id="certDate" class="font-bold text-lg text-gray-800">--/--/----</p>
+                            <div class="w-32 border-t-2 border-gray-800 mx-auto mt-2"></div>
+                            <p class="text-sm font-bold text-gray-500 mt-1">जारी दिनांक</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="signature-box shadow-sm">
+                                <span class="block font-bold text-sm border-b border-gray-300 mb-1 pb-1">Signature valid</span>
+                                <div class="leading-tight text-gray-800">
+                                    Digitally signed by<br>
+                                    <strong>Pushkar Rai Monu</strong><br>
+                                    Date: <span id="signTime"></span> IST<br>
+                                    Location: Ballia, UP
+                                </div>
+                                <i class="fas fa-check green-check"></i>
+                            </div>
+                            <p class="text-xs font-bold text-orange-600 mt-2 uppercase tracking-wide">Authorized Signatory</p>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full bg-orange-600 text-white text-center py-2 text-xs z-10">
+                        Helpline: +91 9958262111 | www.manavkalyanparishad.org
+                    </div>
+                </div>
+
+                <button onclick="window.print()" class="mt-8 bg-green-600 text-white px-8 py-4 rounded-full font-bold shadow-xl hover:bg-green-700 transition mx-auto flex items-center justify-center text-lg no-print">
+                    <i class="fas fa-download mr-3"></i> PDF डाउनलोड करें
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-16 bg-gray-900 text-white border-t-8 border-orange-600">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-8 hindi-text">हमारा पता (Live Location)</h2>
+            <div class="grid md:grid-cols-2 gap-8 items-center max-w-5xl mx-auto">
+                <div class="text-left space-y-4">
+                    <h3 class="text-xl font-bold text-orange-500">संपर्क सूत्र</h3>
+                    <p><i class="fas fa-map-marker-alt w-8 text-center"></i> मानव कल्याण परिषद, सिकंदरपुर, बलिया</p>
+                    <p><i class="fas fa-phone w-8 text-center"></i> +91 9958262111</p>
+                    <p><i class="fas fa-envelope w-8 text-center"></i> help.manavkalyanparishad@gmail.com</p>
+                    <p class="text-sm text-gray-400 mt-4">कार्यालय समय: सुबह 10 बजे से शाम 5 बजे तक</p>
+                </div>
+                <div class="h-64 rounded-xl overflow-hidden shadow-2xl border-2 border-gray-70
